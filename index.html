@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>MODERN LOFTS — Katalog Produktów & Wymiary Paczek</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1586,6 +1586,564 @@ header {
 }
 /* END FEEDBACK MODAL & HEADER CTA */
 
+
+
+
+
+
+/* MOBILE RESPONSIVE UPGRADE */
+html {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+}
+body.modal-scroll-lock {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Fix z-index so Feedback Modal opens cleanly ABOVE Lightbox */
+.fb-modal-backdrop {
+  z-index: 2500 !important;
+}
+
+/* Floating quick bar for phones when scrolled past header */
+.mob-fab-bar {
+  display: none;
+}
+
+@media (hover: none) {
+  .card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .img-container:hover img {
+    transform: none;
+  }
+  .zoom-overlay-hint {
+    display: none !important;
+  }
+}
+
+/* Tablet & Mobile Lightbox stacked layout */
+@media (max-width: 960px) {
+  .lightbox-modal {
+    height: 100vh;
+    height: 100dvh;
+  }
+  .lightbox-topbar {
+    height: auto;
+    min-height: 52px;
+    padding: 8px 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .lightbox-product-title {
+    min-width: 0;
+    flex: 1;
+    font-size: 14px;
+    gap: 6px;
+    overflow: hidden;
+  }
+  #lbCode {
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+  #lbName {
+    font-size: 12px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lightbox-controls {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  /* Hide desktop zoom toolbar buttons on touch screens — double-tap & pinch/buttons handle zoom */
+  #lbZoomOut, #lbZoomIn,
+  .lightbox-controls button[onclick*="zoomReset"],
+  .lightbox-controls button[onclick*="zoomPreset"],
+  .lightbox-controls .lang-switch {
+    display: none !important;
+  }
+  #lbTopDlBtn {
+    padding: 6px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .lightbox-close {
+    width: 36px;
+    height: 36px;
+    margin-left: 2px;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+  .lightbox-body {
+    flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .lightbox-viewport {
+    flex: 0 0 auto;
+    min-height: 46vh;
+    max-height: 54vh;
+    width: 100%;
+    padding: 40px 8px 66px;
+    touch-action: pan-y;
+  }
+  .lightbox-img-wrapper {
+    margin: 0;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 92vw;
+  }
+  .lightbox-img-wrapper img {
+    max-width: calc(92vw - 20px);
+    max-height: 33vh;
+  }
+  .lightbox-nav-btn {
+    height: 28px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+  .lightbox-nav-prev { top: 8px; }
+  .lightbox-nav-next { bottom: 6px; }
+  .gallery-bottom-bar {
+    bottom: 40px;
+    padding: 4px 10px;
+    gap: 6px;
+    max-width: 94vw;
+  }
+  .gallery-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .photo-nav-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  .photo-nav-prev { left: 8px; }
+  .photo-nav-next { right: 8px; }
+  .lightbox-sidebar {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding: 16px 14px calc(24px + env(safe-area-inset-bottom, 0px));
+    gap: 14px;
+    overflow-y: visible;
+    flex: 0 0 auto;
+  }
+  .lb-dl-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .sidebar-price-pln {
+    font-size: 21px;
+  }
+}
+
+/* Mobile phone layout (<= 768px) */
+@media (max-width: 768px) {
+  header {
+    position: relative;
+    top: auto;
+    padding: 12px 12px 10px;
+    backdrop-filter: none;
+  }
+  .header-top {
+    gap: 8px;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+  .logo-area {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-area h1 {
+    font-size: 19px;
+    gap: 7px;
+    flex-wrap: wrap;
+    line-height: 1.2;
+  }
+  .logo-tag {
+    font-size: 9.5px;
+    padding: 2px 6px;
+  }
+  .header-right-cluster {
+    width: 100%;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .meta-info {
+    width: 100%;
+    font-size: 10.5px;
+    gap: 2px 10px;
+    padding: 5px 9px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    order: 3;
+  }
+  .fb-header-btn {
+    flex: 1 1 auto;
+    width: auto !important;
+    padding: 8px 9px;
+    font-size: 11.5px;
+    gap: 5px;
+    justify-content: center;
+    order: 1;
+  }
+  .header-right-cluster .lang-switch {
+    flex-shrink: 0;
+    order: 2;
+  }
+  .lang-btn {
+    padding: 5px 8px;
+    font-size: 11.5px;
+  }
+  .controls-row {
+    gap: 8px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-wrap {
+    min-width: 0;
+    width: 100%;
+  }
+  .search-input {
+    font-size: 16px;
+    padding: 10px 14px 10px 38px;
+  }
+  .view-toggle {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+    padding: 3px;
+    gap: 4px;
+  }
+  .view-toggle::-webkit-scrollbar {
+    display: none;
+  }
+  .view-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+  .category-bar {
+    padding-top: 10px;
+    padding-bottom: 4px;
+    gap: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .category-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .cat-pill {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  /* Main content container */
+  .container {
+    margin: 10px auto;
+    padding: 0 10px;
+  }
+  .notice-banner {
+    display: none;
+  }
+  .results-stats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  /* Product Grids — ZERO horizontal overflow! */
+  .product-grid.view-xl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .view-xl .img-container {
+    height: 250px;
+    padding: 14px;
+  }
+
+  /* Standard / Medium view on phone = sleek 2-column mobile shop grid! */
+  .product-grid.view-standard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .view-standard .card {
+    border-radius: 11px;
+  }
+  .view-standard .img-container {
+    height: 150px;
+    padding: 10px;
+  }
+  .view-standard .card-badge {
+    top: 6px;
+    left: 6px;
+    font-size: 10px;
+    padding: 2px 5px;
+  }
+  .view-standard .card-photo-badge {
+    bottom: 5px;
+    left: 5px;
+    font-size: 9px;
+    padding: 2px 5px;
+  }
+  .view-standard .card-content {
+    padding: 10px;
+  }
+  .view-standard .card-code-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    margin-bottom: 5px;
+  }
+  .view-standard .card-code {
+    font-size: 13.5px;
+  }
+  .view-standard .card-category {
+    font-size: 9.5px;
+    padding: 2px 5px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .view-standard .card-title {
+    font-size: 11.5px;
+    margin-bottom: 8px;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .view-standard .logistics-card-box {
+    padding: 6px 7px;
+    margin-bottom: 8px;
+    font-size: 10px;
+  }
+  .view-standard .logistics-row {
+    flex-direction: column;
+    gap: 1px;
+    margin-bottom: 4px;
+  }
+  .view-standard .shipping-tag {
+    font-size: 9.5px;
+    padding: 2px 5px;
+  }
+  .view-standard .card-footer {
+    padding-top: 8px;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  .view-standard .price-pln {
+    font-size: 15px;
+  }
+  .view-standard .price-eur {
+    font-size: 11.5px;
+  }
+  .view-standard .ean-badge {
+    display: none;
+  }
+  .view-standard .dl-card-btn {
+    margin-top: 8px;
+    padding: 7px 6px;
+    font-size: 10.5px;
+    line-height: 1.2;
+  }
+
+  /* Regular card padding in XL view on phone */
+  .view-xl .card-content {
+    padding: 14px;
+  }
+  .view-xl .card-title {
+    font-size: 13.5px;
+    margin-bottom: 10px;
+  }
+  .view-xl .logistics-card-box {
+    font-size: 11.5px;
+    padding: 9px 10px;
+    margin-bottom: 12px;
+  }
+  .view-xl .logistics-row {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Table view smooth horizontal scroll */
+  .product-table-wrap {
+    -webkit-overflow-scrolling: touch;
+    border-radius: 10px;
+  }
+  .product-table {
+    font-size: 12px;
+  }
+  .product-table th, .product-table td {
+    padding: 8px 9px;
+  }
+  .table-thumb {
+    width: 52px;
+    height: 52px;
+  }
+
+  /* Amazon view mobile fixes */
+  .amz-toolbar {
+    padding: 12px;
+    gap: 10px;
+  }
+  .amz-toolbar #uiAmzTitle {
+    font-size: 13.5px !important;
+  }
+  .amz-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 12px;
+  }
+  .amz-thumb {
+    width: 100%;
+    height: 190px;
+  }
+  .amz-header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .amz-copy-all-btn {
+    width: 100%;
+    padding: 10px;
+  }
+  .amz-bullet-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .amz-bullet-row .amz-copy-btn {
+    align-self: flex-end;
+  }
+  .amz-field-head {
+    flex-wrap: wrap;
+  }
+
+  /* Feedback modal iOS-safe font sizes (16px prevents Safari zoom-on-focus) */
+  .fb-input, .fb-select, .fb-textarea {
+    font-size: 16px;
+  }
+  .fb-modal-head {
+    padding: 12px 14px;
+  }
+  .fb-modal-title {
+    font-size: 15.5px;
+  }
+  .fb-tabs {
+    padding: 10px 14px 0;
+  }
+  .fb-tab-btn {
+    padding: 9px 8px;
+    font-size: 12.5px;
+  }
+  .fb-modal-body {
+    padding: 14px;
+  }
+  .fb-rec-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .fb-rec-btn {
+    justify-content: center;
+    padding: 12px 14px;
+  }
+  .fb-file-lbl {
+    margin-left: 0;
+    text-align: center;
+    padding: 4px 0;
+  }
+
+  /* Toast centered cleanly on mobile */
+  .toast {
+    left: 12px;
+    right: 12px;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+    font-size: 12.5px;
+  }
+
+  /* Floating mobile quick-action pill (visible after scrolling past header) */
+  .mob-fab-bar {
+    position: fixed;
+    left: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%) translateY(90px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.94);
+    border: 1px solid #334866;
+    backdrop-filter: blur(10px);
+    padding: 6px 8px;
+    border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    z-index: 950;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .mob-fab-bar.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .mob-fab-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-family: var(--font-main);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .mob-fab-top {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+  }
+  .mob-fab-fb {
+    background: linear-gradient(135deg, #e5a93c 0%, #f59e0b 100%);
+    color: #0b0f17;
+  }
+}
+
+/* Very narrow phones (<= 360px) */
+@media (max-width: 360px) {
+  .logo-area h1 { font-size: 17px; }
+  .product-grid.view-standard { gap: 8px; }
+  .view-standard .img-container { height: 130px; }
+  .view-standard .card-content { padding: 8px; }
+}
+/* END MOBILE RESPONSIVE UPGRADE */
+
 </style>
 </head>
 <body>
@@ -1778,7 +2336,6 @@ header {
       </div>
 
       </div>
-      </div>
 
       <div id="lbPanelAmazon" style="display:none; flex-direction:column; gap:12px;"></div>
 
@@ -1862,6 +2419,15 @@ header {
   </div>
 </div>
 <!-- FEEDBACK MODAL END -->
+
+
+
+<!-- MOBILE FAB START -->
+<div class="mob-fab-bar" id="mobFabBar" aria-label="Szybkie akcje">
+  <button type="button" class="mob-fab-btn mob-fab-top" id="mobFabTopBtn" onclick="scrollToSearchTop()">⬆️ Szukaj</button>
+  <button type="button" class="mob-fab-btn mob-fab-fb" id="mobFabFbBtn" onclick="openFeedbackModal()">💬 Uwagi / 🎙️</button>
+</div>
+<!-- MOBILE FAB END -->
 
 <div class="toast" id="toast">Komunikat</div>
 
@@ -2078,6 +2644,7 @@ function applyStaticTranslations() {
   setTxt('uiLbCopyAllBtn', t.copyAll);
   setTxt('uiLbCopySkuBtn', t.copySku);
   if (typeof applyFeedbackTranslations === 'function') applyFeedbackTranslations();
+  if (typeof updateMobFabLabels === 'function') updateMobFabLabels();
 }
 
 let currentCategory = 'Wszystkie';
@@ -2318,7 +2885,7 @@ function renderAmazonView() {
               </div>
             `).join('')}
           </div>
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:10px;">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:10px;">
             <div class="amz-field">
               <div class="amz-field-head">
                 <span class="amz-field-label">3. ${ui.fDesc}</span>
@@ -3374,6 +3941,160 @@ applyStaticTranslations();
 initCategories();
 render();
 
+
+
+
+
+
+
+/* MOBILE UX & TOUCH GESTURES ENGINE */
+function updateMobFabLabels() {
+  const topBtn = document.getElementById('mobFabTopBtn');
+  const fbBtn = document.getElementById('mobFabFbBtn');
+  if (!topBtn || !fbBtn) return;
+  if (currentLang === 'es') {
+    topBtn.textContent = '⬆️ Buscar';
+    fbBtn.textContent = '💬 Notas / 🎙️';
+  } else if (currentLang === 'en') {
+    topBtn.textContent = '⬆️ Search';
+    fbBtn.textContent = '💬 Notes / 🎙️';
+  } else {
+    topBtn.textContent = '⬆️ Szukaj';
+    fbBtn.textContent = '💬 Uwagi / 🎙️';
+  }
+}
+
+function scrollToSearchTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => {
+    const inp = document.getElementById('searchInput');
+    if (inp && window.innerWidth > 768) inp.focus();
+  }, 380);
+}
+
+// Show floating quick bar when user scrolls past header on mobile
+(function initMobileScrollFab() {
+  const bar = document.getElementById('mobFabBar');
+  if (!bar) return;
+  const onScroll = () => {
+    const show = window.scrollY > 260 && window.innerWidth <= 768;
+    bar.classList.toggle('visible', show);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+})();
+
+// Touch swipe (left/right photos), double-tap zoom, and touch pan inside Lightbox
+(function initLightboxTouchGestures() {
+  const vp = document.getElementById('lbViewport');
+  if (!vp) return;
+  let tStartX = 0, tStartY = 0, tStartPanX = 0, tStartPanY = 0;
+  let tTracking = false, tSwiping = false;
+  let lastTapTime = 0;
+
+  vp.addEventListener('touchstart', (e) => {
+    if (e.target.closest('button, .gallery-bottom-bar')) return;
+    if (e.touches.length !== 1) return;
+    const t = e.touches[0];
+    tStartX = t.clientX;
+    tStartY = t.clientY;
+    tStartPanX = panX;
+    tStartPanY = panY;
+    tTracking = true;
+    tSwiping = false;
+  }, { passive: true });
+
+  vp.addEventListener('touchmove', (e) => {
+    if (!tTracking || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const dx = t.clientX - tStartX;
+    const dy = t.clientY - tStartY;
+    if (zoomLevel > 1.05) {
+      e.preventDefault();
+      panX = tStartPanX + dx;
+      panY = tStartPanY + dy;
+      applyTransform();
+      tSwiping = true;
+    } else if (Math.abs(dx) > 20 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      tSwiping = true;
+    }
+  }, { passive: false });
+
+  vp.addEventListener('touchend', (e) => {
+    if (!tTracking) return;
+    tTracking = false;
+    const t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    const dx = t.clientX - tStartX;
+    const dy = t.clientY - tStartY;
+
+    if (zoomLevel <= 1.05 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      if (dx < 0) nextPhoto();
+      else prevPhoto();
+      return;
+    }
+
+    // Double-tap toggles zoom (1x <-> 2.2x)
+    if (!tSwiping && Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+      const now = Date.now();
+      if (now - lastTapTime < 300) {
+        if (zoomLevel > 1.2) zoomReset();
+        else zoomPreset(2.2);
+        lastTapTime = 0;
+      } else {
+        lastTapTime = now;
+      }
+    }
+  }, { passive: true });
+})();
+
+// Lock body scroll when Lightbox or Feedback Modal is open
+(function wrapModalScrollLocks() {
+  const syncLock = () => {
+    const lbOpen = document.getElementById('lightboxModal')?.style.display === 'flex';
+    const fbOpen = document.getElementById('feedbackModal')?.classList.contains('open');
+    document.body.classList.toggle('modal-scroll-lock', Boolean(lbOpen || fbOpen));
+  };
+  const origOpenLb = window.openLightbox;
+  if (typeof origOpenLb === 'function') {
+    window.openLightbox = function(...args) {
+      const r = origOpenLb.apply(this, args);
+      syncLock();
+      const bodyEl = document.querySelector('#lightboxModal .lightbox-body');
+      if (bodyEl) bodyEl.scrollTop = 0;
+      return r;
+    };
+  }
+  const origCloseLb = window.closeLightbox;
+  if (typeof origCloseLb === 'function') {
+    window.closeLightbox = function(...args) {
+      const r = origCloseLb.apply(this, args);
+      syncLock();
+      return r;
+    };
+  }
+  const origOpenFb = window.openFeedbackModal;
+  if (typeof origOpenFb === 'function') {
+    window.openFeedbackModal = function(...args) {
+      const r = origOpenFb.apply(this, args);
+      syncLock();
+      return r;
+    };
+  }
+  const origCloseFb = window.closeFeedbackModal;
+  if (typeof origCloseFb === 'function') {
+    window.closeFeedbackModal = function(...args) {
+      const r = origCloseFb.apply(this, args);
+      syncLock();
+      return r;
+    };
+  }
+})();
+
+// Default to 2-column compact mobile view ("standard")? Keep XL (1 big card) as default on mobile so photos & specs are huge and crisp, while users can tap "Średnie" for 2-col grid!
+updateMobFabLabels();
+/* END MOBILE UX & TOUCH GESTURES ENGINE */
 
 </script>
 </body>
